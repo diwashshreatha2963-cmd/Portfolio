@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diwash Shrestha — Personal Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #7c3aed;
+            --primary-light: #a78bfa;
+            --secondary: #ec4899;
+            --bg: #faf5ff;
+            --surface: #ffffff;
+            --text: #1e1b4b;
+            --muted: #64748b;
+            --border: #e9d5ff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Sidebar Navigation - Desktop */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: linear-gradient(160deg, #7c3aed 0%, #db2777 100%);
+            color: white;
+            padding: 2.5rem 1.8rem;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar .brand {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            letter-spacing: -0.5px;
+        }
+
+        .sidebar .tagline {
+            font-size: 0.9rem;
+            opacity: 0.85;
+            margin-bottom: 3rem;
+            font-family: system-ui, sans-serif;
+        }
+
+        .sidebar nav ul {
+            list-style: none;
+            flex-grow: 1;
+        }
+
+        .sidebar nav li {
+            margin-bottom: 0.6rem;
+        }
+
+        .sidebar nav a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-weight: 500;
+            display: block;
+            padding: 0.6rem 0.9rem;
+            border-radius: 8px;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .sidebar nav a:hover {
+            background: rgba(255, 255, 255, 0.18);
+            transform: translateX(4px);
+        }
+
+        .sidebar .contact-mini {
+            font-family: system-ui, sans-serif;
+            font-size: 0.85rem;
+            opacity: 0.9;
+            border-top: 1px solid rgba(255, 255, 255, 0.25);
+            padding-top: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .sidebar .contact-mini a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.4rem;
+        }
+
+        /* Mobile header */
+        .mobile-header {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(90deg, #7c3aed, #db2777);
+            color: white;
+            padding: 1rem 1.2rem;
+            z-index: 200;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .mobile-header .brand {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .hamburger {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.6rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        /* Main content */
+        .main {
+            margin-left: 280px;
+            min-height: 100vh;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 4rem 3.5rem;
+            background: 
+                radial-gradient(circle at 80% 20%, rgba(236, 72, 153, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 20% 80%, rgba(124, 58, 237, 0.1) 0%, transparent 45%),
+                var(--bg);
+        }
+
+        .hero-inner {
+            max-width: 680px;
+        }
+
+        .hero .greeting {
+            font-family: system-ui, sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 5.5vw, 4rem);
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 1.2rem;
+            color: var(--text);
+        }
+
+        .hero h1 span {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--muted);
+            margin-bottom: 2.2rem;
+            font-family: system-ui, sans-serif;
+            max-width: 520px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 1.9rem;
+            border-radius: 50px;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+
+        .btn-solid {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.35);
+        }
+
+        .btn-solid:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.45);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary-light);
+        }
+
+        .btn-ghost:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 3.5rem;
+        }
+
+        .section-header {
+            margin-bottom: 2.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header .underline {
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 3px;
+        }
+
+        /* About */
+        .about-box {
+            background: var(--surface);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 40px rgba(124, 58, 237, 0.08);
+            border: 1px solid var(--border);
+            max-width: 700px;
+        }
+
+        .about-box p {
+            font-family: system-ui, sans-serif;
+            color: var(--muted);
+            font-size: 1.08rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .about-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Education */
+        .edu-timeline {
+            position: relative;
+            padding-left: 2rem;
+            max-width: 650px;
+        }
+
+        .edu-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            bottom: 8px;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            border-radius: 3px;
+        }
+
+        .edu-item {
+            position: relative;
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 1.8rem 2rem;
+            margin-bottom: 1.8rem;
+            box-shadow: 0 6px 25px rgba(124, 58, 237, 0.07);
+            border: 1px solid var(--border);
+            transition: transform 0.25s ease;
+        }
+
+        .edu-item:hover {
+            transform: translateX(8px);
+        }
+
+        .edu-item::before {
+            content: '';
+            position: absolute;
+            left: -2.35rem;
+            top: 1.9rem;
+            width: 14px;
+            height: 14px;
+            background: var(--primary);
+            border-radius: 50%;
+            border: 3px solid var(--bg);
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+
+        .edu-item h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.3rem;
+            color: var(--text);
+        }
+
+        .edu-item .degree {
+            font-family: system-ui, sans-serif;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .edu-item p {
+            font-family: system-ui, sans-serif;
+            color: var(--muted);
+            font-size: 0.98rem;
+        }
+
+        /* Contact */
+        .contact-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            max-width: 700px;
+        }
+
+        .contact-card {
+            background: var(--surface);
+            border-radius: 18px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 30px rgba(124, 58, 237, 0.07);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 40px rgba(124, 58, 237, 0.15);
+        }
+
+        .contact-card .icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.2rem;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .contact-card h3 {
+            font-family: system-ui, sans-serif;
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-bottom: 0.4rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-card a {
+            font-family: system-ui, sans-serif;
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            word-break: break-all;
+        }
+
+        .contact-card a:hover {
+            color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 3.5rem;
+            font-family: system-ui, sans-serif;
+            color: var(--muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .mobile-header {
+                display: flex;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .hero,
+            section {
+                padding: 5rem 1.5rem 3rem;
+            }
+
+            .hero {
+                padding-top: 6rem;
+            }
+
+            footer {
+                padding: 1.8rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+
+            .about-box,
+            .edu-item {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Mobile Header -->
+    <div class="mobile-header">
+        <div class="brand">Diwash S.</div>
+        <button class="hamburger" onclick="document.querySelector('.sidebar').classList.toggle('open')" aria-label="Open menu">☰</button>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">Diwash Shrestha</div>
+        <div class="tagline">BIM Student &amp; Learner</div>
+        <nav>
+            <ul>
+                <li><a href="#home" onclick="document.querySelector('.sidebar').classList.remove('open')">Home</a></li>
+                <li><a href="#about" onclick="document.querySelector('.sidebar').classList.remove('open')">About</a></li>
+                <li><a href="#education" onclick="document.querySelector('.sidebar').classList.remove('open')">Education</a></li>
+                <li><a href="#contact" onclick="document.querySelector('.sidebar').classList.remove('open')">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="contact-mini">
+            <a href="mailto:diwashseo2963@gmail.com">✉ diwashseo2963@gmail.com</a>
+            <a href="tel:+9779769365699">☎ 9769365699</a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main">
+        <!-- Hero -->
+        <section class="hero" id="home">
+            <div class="hero-inner">
+                <p class="greeting">Welcome</p>
+                <h1>I'm <span>Diwash Shrestha</span></h1>
+                <p>Currently studying Bachelor in Information Management at IMS College. Passionate about learning, growth, and building meaningful connections.</p>
+                <div class="hero-btns">
+                    <a href="#education" class="btn btn-solid">My Education</a>
+                    <a href="#contact" class="btn btn-ghost">Contact Me</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about">
+            <div class="section-header">
+                <h2>About Me</h2>
+                <div class="underline"></div>
+            </div>
+            <div class="about-box">
+                <p>Hi there! I'm Diwash Shrestha, a dedicated student currently enrolled in the Bachelor of Information Management (BIM) program at IMS College.</p>
+                <p>I previously completed my +2 Management studies at New Summit College, where I developed a strong interest in management principles and information systems.</p>
+                <p>I'm always open to new opportunities, collaborations, and conversations. Let's connect!</p>
+            </div>
+        </section>
+
+        <!-- Education -->
+        <section id="education">
+            <div class="section-header">
+                <h2>Education</h2>
+                <div class="underline"></div>
+            </div>
+            <div class="edu-timeline">
+                <div class="edu-item">
+                    <h3>IMS College</h3>
+                    <p class="degree">Bachelor in Information Management (BIM)</p>
+                    <p>Pursuing undergraduate studies that blend information technology with management concepts to prepare for modern professional challenges.</p>
+                </div>
+                <div class="edu-item">
+                    <h3>New Summit College</h3>
+                    <p class="degree">+2 Management</p>
+                    <p>Completed higher secondary education with a concentration in management subjects, establishing a solid academic foundation.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact">
+            <div class="section-header">
+                <h2>Get In Touch</h2>
+                <div class="underline"></div>
+            </div>
+            <div class="contact-cards">
+                <div class="contact-card">
+                    <div class="icon">✉</div>
+                    <h3>Email</h3>
+                    <a href="mailto:diwashseo2963@gmail.com">diwashseo2963@gmail.com</a>
+                </div>
+                <div class="contact-card">
+                    <div class="icon">☎</div>
+                    <h3>Phone</h3>
+                    <a href="tel:+9779769365699">9769365699</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2025 Diwash Shrestha. Crafted with care.</p>
+        </footer>
+    </div>
+</body>
+</html>
